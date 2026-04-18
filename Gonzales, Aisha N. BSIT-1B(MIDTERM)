@@ -1,0 +1,80 @@
+
+section = input("Class section: ")
+coordinator = input("Coordinator name: ")
+sports = [
+    ("Basketball", "Team"),
+    ("Volleyball", "Team"),
+    ("Badminton", "Individual"),
+    ("Chess", "Individual"),
+    ("Table Tennis", "Individual")
+]
+
+print("\n==========================================")
+print("   INTRAMURALS -- SPORTS EVENTS")
+print("==========================================\n")
+
+for i in range(len(sports)):
+    print(f" {i+1}. {sports[i][0]:<13} [{sports[i][1]}]")
+
+print("\n==========================================\n")
+
+games = []
+total_points = 0
+
+for i in range(4):
+    print(f"\n--- GAME {i+1} ---")
+    sport_num = int(input("Sport number (0 to skip): "))
+
+    if sport_num == 0:
+        games.append(None)
+        continue
+
+    if 1 <= sport_num <= 5:
+        opponent = input("Opposing section: ")
+        result = input("Result (W/L): ").upper()
+
+        if result == 'W':
+            points = 3
+            result_word = "WIN"
+        else:
+            points = 0
+            result_word = "LOSS"
+
+        total_points += points
+
+        games.append({
+            "sport": sports[sport_num - 1][0],
+            "category": sports[sport_num - 1][1],
+            "opponent": opponent,
+            "result": result_word,
+            "points": points
+        })
+    else:
+        print("Invalid sport number. Skipped.")
+        games.append(None)
+
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+print("\n=============================================")
+print(f"     {section} -- GAME RESULTS BOARD")
+print("=============================================\n")
+
+print(f"Coordinator : {coordinator}")
+print("---------------------------------------------")
+
+count = 1
+for game in games:
+    if game is not None:
+        print(f"\n[{count}] {game['sport']:<12} [{game['category']}]")
+        print(f"    vs {game['opponent']}  |  Result: {game['result']}  |  Points: {game['points']}")
+        count += 1
+
+print("\n---------------------------------------------")
+print(f"Total Points   : {total_points}")
+print(f"Standing       : {standing}")
+print("=============================================")
